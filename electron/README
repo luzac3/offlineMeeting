@@ -13,6 +13,16 @@ Win32 (ia32) は生成しない。両アーカイブ生成成功後に dist フ�
 設定とメニューは展開後の実行ファイル横の config フォルダに格納される。
 Git LFS の対象は .zip と .tar.gz。既存Git履歴の書き換えは行わない。
 
+イベントIDの設定:
+  開発時は appData/json/setting.json、配布後は config/setting.json の eid を変更する。
+  eid は共通項目として1か所に設定し、各URLに個別指定する必要はない。
+  読み込み時に orderUrl、checkinUrl、printUrlBase、checkinPrintUrlBase へ自動反映する。
+  印刷用URLの resultId= と userCd= は内部で末尾に配置する。
+  共通 eid のない旧設定は、URL内の eid をそのまま使用する。
+
+設定読み込みのテスト:
+  electron フォルダで node --test tests/GetSetting.test.cjs を実行する。
+
 Windows の winCodeSign 展開でシンボリックリンク作成権限エラーが出る場合は、
 管理者権限のコマンドプロンプトから実行するか、Windows の開発者モードを有効にする。
 
