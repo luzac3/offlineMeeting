@@ -46,7 +46,8 @@ namespace offlineMeeting.Controllers
             long eventId = manageEventId.GetEventId();
 
             TablesEntity? eventRecord = _pleasanterRepository.Select(eventId, true).FirstOrDefault();
-
+            // fixme　ViewDataを登録するクラスを作成する
+            ViewData["EventName"] = eventRecord?.ClassA ?? "";
             ViewData["IsActivated"] = eventRecord?.CheckB ?? false;
             ViewData["SessionId"] = eventRecord?.ClassB ?? "";
             ViewData["IsSandbox"] = PaypalProperty.GetIsSandbox();

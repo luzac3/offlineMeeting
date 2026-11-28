@@ -1,5 +1,6 @@
 @{
     ViewData["Title"] = "管理画面";
+    string eventName = (string)(ViewData["EventName"] ?? "");
     bool isActivated = (bool)(ViewData["IsActivated"] ?? false);
     string sessionId = (string)(ViewData["SessionId"] ?? "");
     bool isSandbox = (bool)(ViewData["IsSandbox"] ?? false);
@@ -14,6 +15,7 @@
     }
 
     <div class="admin-status">
+        <p>イベント名: @eventName</p>
         <p>
             状態:
             @if (isActivated)
